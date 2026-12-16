@@ -60,7 +60,11 @@ button, select, textarea, input { font: inherit; color: inherit; }
 b, strong { font-weight: 600; }
 
 .app { max-width: 1240px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
-header.top { display: grid; gap: 4px; }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; }
+.top-text { display: grid; gap: 4px; min-width: 0; }
+.gh-star { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
+.gh-star:hover { background: var(--surface-2); border-color: var(--faint); }
+.gh-star svg { width: 16px; height: 16px; flex: none; }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.2rem); letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
 h1 span { color: var(--accent); }
 .tag { color: var(--muted); margin: 0; max-width: 70ch; }
@@ -241,8 +245,14 @@ details.guide[open] summary::after { content: "−"; }
 
 <div class="app">
   <header class="top">
-    <h1>Move Review <span>Board</span></h1>
-    <p class="tag">Paste a chess game in PGN format. Stockfish checks every move in your browser and explains where a better move was available.</p>
+    <div class="top-text">
+      <h1>Move Review <span>Board</span></h1>
+      <p class="tag">Paste a chess game in PGN format. Stockfish checks every move in your browser and explains where a better move was available.</p>
+    </div>
+    <a class="gh-star" href="https://github.com/madhupbhardwaj/chessanalysis" target="_blank" rel="noopener noreferrer" aria-label="Star this project on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+      Star on GitHub
+    </a>
   </header>
 
   <div class="main">
